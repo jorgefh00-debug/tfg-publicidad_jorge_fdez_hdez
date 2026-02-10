@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorge Fernández - Influencer TFG Experience</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Plus+Jakarta+Sans:wght@200;400;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#050505',
+                        neon: '#00f2ff',
+                        surface: '#111111',
+                        accent: '#ff0055'
+                    },
+                    fontFamily: {
+                        display: ['Syncopate', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Space Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { --neon: #00f2ff; }
+        body { background-color: #050505; color: #fff; scroll-behavior: smooth; overflow-x: hidden; }
+        
+        /* Efectos de fondo */
+        .glow-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 242, 255, 0.05) 0%, transparent 50%);
+            z-index: -1; pointer-events: none;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--neon);
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        /* Títulos Brutalistas */
+        .text-outline {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .neo-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .neo-button::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+            background: var(--neon); transition: width 0.3s;
+        }
+        .neo-button:hover::after { width: 100%; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+
+        .section-header { letter-spacing: 0.5em; text-transform: uppercase; font-size: 0.7rem; color: var(--neon); margin-bottom: 2rem; display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <!-- Navegación Minimalista -->
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center bg-dark/50 backdrop-blur-xl border-b border-white/5">
+        <div class="font-display font-bold text-xs tracking-[0.3em]">JORGE FERNÁNDEZ / TFG</div>
+        <div class="hidden md:flex gap-8 font-mono text-[10px] uppercase tracking-widest text-white/50">
+            <a href="#intro" class="hover:text-neon transition">01. Intro</a>
+            <a href="#data" class="hover:text-neon transition">02. Data</a>
+            <a href="#theory" class="hover:text-neon transition">03. Theory</a>
+            <a href="#roi" class="hover:text-neon transition">04. ROI</a>
+            <a href="#legal" class="hover:text-neon transition">05. Legal</a>
+        </div>
+        <div class="text-[10px] font-mono border border-white/20 px-3 py-1 rounded-full uppercase">Convocatoria 2025</div>
+    </nav>
+
+    <!-- HERO SECTION: EL IMPACTO -->
+    <section id="intro" class="min-h-screen flex flex-col justify-center px-6 md:px-20 relative pt-20">
+        <div class="absolute right-0 top-1/4 opacity-10 select-none pointer-events-none">
+            <h1 class="font-display text-[15vw] leading-none text-outline">INFLUENCE</h1>
+        </div>
+        
+        <div class="max-w-5xl z-10">
+            <span class="section-header">Investigación Publicitaria</span>
+            <h1 class="text-6xl md:text-9xl font-display font-bold leading-tight mb-8">
+                EL NUEVO <br> <span class="text-neon">ALGORITMO</span>
+            </h1>
+            <p class="text-xl md:text-3xl font-light text-white/60 max-w-3xl leading-relaxed font-sans">
+                "La transparencia es la única divisa que cotiza al alza en un mercado saturado de ruido digital."
+            </p>
+            <div class="mt-16 flex gap-8">
+                <a href="#data" class="bg-white text-dark font-display text-[10px] px-8 py-4 tracking-widest hover:bg-neon transition-colors">EXPLORAR DATOS</a>
+                <div class="flex flex-col justify-center">
+                    <span class="text-[10px] font-mono text-white/40 uppercase">Presentado por</span>
+                    <span class="text-xs font-bold tracking-widest uppercase">Jorge Fdez Hernández</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 2: METODOLOGÍA (DATA VISUALS) -->
+    <section id="data" class="py-32 px-6 md:px-20 bg-surface/30">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-end mb-20">
+                <div>
+                    <span class="section-header">Metodología Aplicada</span>
+                    <h2 class="text-4xl md:text-6xl font-display font-bold mb-8">Evidencia <br> Empírica.</h2>
+                    <p class="text-white/50 text-lg leading-relaxed">
+                        Análisis profundo de una muestra de <strong>115 consumidores</strong> reales, centrada en los nativos digitales que hoy definen las tendencias de compra en España.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass p-8 rounded-2xl">
+                        <span class="block font-mono text-neon text-4xl mb-2">115</span>
+                        <span class="text-[10px] uppercase tracking-widest text-white/40 font-bold">Encuestados</span>
+                    </div>
+                    <div class="glass p-8 rounded-2xl">
+                        <span class="block font-mono text-neon text-4xl mb-2">80%</span>
+                        <span class="text-[10px] uppercase tracking-widest text-white/40 font-bold">Gen Z / Millennial</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 glass p-10 rounded-3xl h-[450px]">
+                    <h3 class="font-mono text-[10px] text-white/40 uppercase mb-8">Dominio de Plataformas (%)</h3>
+                    <canvas id="mainChart"></canvas>
+                </div>
+                <div class="glass p-10 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <i class="fa-solid fa-microchip text-neon text-3xl mb-6"></i>
+                        <h4 class="font-display text-xl mb-4">Enfoque Mixto</h4>
+                        <p class="text-sm text-white/50 leading-relaxed">Combinamos el rigor de los modelos teóricos psicológicos con el análisis cualitativo de crisis reputacionales.</p>
+                    </div>
+                    <div class="pt-8 border-t border-white/10 mt-8">
+                        <span class="font-mono text-[10px] text-white/40">RESULTADO</span>
+                        <p class="text-xs font-bold text-neon">ALTA CORRELACIÓN ENTRE HONESTIDAD Y COMPRA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 4: PSICOLOGÍA (INTERACTIVO) -->
+    <section id="theory" class="py-32 px-6 md:px-20 border-y border-white/5">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+            <div class="relative">
+                <div class="sticky top-32">
+                    <span class="section-header">Fundamentos Psicológicos</span>
+                    <h2 class="text-4xl md:text-6xl font-display font-bold mb-8 italic text-outline">EL ESCUDO <br> <span class="text-white not-italic">COGNITIVO</span></h2>
+                    <p class="text-white/60 mb-12">¿Cómo atraviesa un influencer nuestras defensas mentales? No es publicidad, es transferencia de credibilidad.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="glass p-6 rounded-xl flex gap-6 items-center border-l-4 border-l-neon">
+                            <span class="font-mono text-2xl opacity-20">01</span>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase tracking-wider">Modelo de Ohanian</h4>
+                                <p class="text-xs text-white/40">Pericia, Honestidad y Atractivo percibido.</p>
+                            </div>
+                        </div>
+                        <div class="glass p-6 rounded-xl flex gap-6 items-center">
+                            <span class="font-mono text-2xl opacity-20">02</span>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase tracking-wider">PKM Radar</h4>
+                                <p class="text-xs text-white/40">Activación del conocimiento de la persuasión.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="glass p-12 rounded-[3rem] shadow-[0_0_50px_rgba(0,242,255,0.1)]">
+                <h4 class="text-center font-mono text-[10px] uppercase text-white/30 mb-12">Percepción de Atributos Críticos</h4>
+                <div class="h-[400px]">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 6: RENTABILIDAD (CALCULADORA TECH) -->
+    <section id="roi" class="py-32 px-6 md:px-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <span class="section-header">Métricas de Rentabilidad</span>
+                <h2 class="text-5xl md:text-8xl font-display font-bold">X 5.78</h2>
+                <p class="font-mono text-neon text-xs tracking-[0.5em] mt-4 uppercase">El Retorno de la Confianza</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Simulador de Inversión -->
+                <div class="bg-white text-dark p-12 rounded-[3rem] relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 text-[150px] font-display opacity-5 leading-none">ROI</div>
+                    <h3 class="text-2xl font-display font-bold mb-10 tracking-tighter">SIMULADOR DE CAMPAÑA</h3>
+                    
+                    <div class="mb-12">
+                        <div class="flex justify-between font-mono text-[10px] font-bold uppercase mb-4">
+                            <span>Inversión Inicial</span>
+                            <span id="investmentVal" class="text-accent">5.000 €</span>
+                        </div>
+                        <input type="range" id="roiSlider" min="500" max="50000" step="500" value="5000" class="w-full h-1 bg-dark/10 appearance-none cursor-pointer accent-dark" oninput="updateROI()">
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-end border-b border-dark/10 pb-4">
+                            <span class="text-xs font-mono uppercase opacity-40">Impacto Estimado (EMV)</span>
+                            <span id="roiOutput" class="text-4xl font-display font-bold">28.900 €</span>
+                        </div>
+                        <div class="flex justify-between items-end border-b border-dark/10 pb-4">
+                            <span class="text-xs font-mono uppercase opacity-40">Eficiencia Media</span>
+                            <span class="text-xl font-display font-bold text-accent">578%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Datos de Engagement -->
+                <div class="glass p-12 rounded-[3rem] flex flex-col justify-center">
+                    <h3 class="text-xl font-display font-bold mb-8">La Paradoja del Micro-Influencer</h3>
+                    <p class="text-white/50 mb-10 text-sm leading-relaxed">
+                        No se trata de cuántos te ven, sino de cuántos te creen. Mientras los macro-perfiles diluyen su influencia, los micro-perfiles mantienen una conexión personal que multiplica la conversión.
+                    </p>
+                    <div class="h-[200px]">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FASE 10: LEGAL (MINIMALISMO JURÍDICO) -->
+    <section id="legal" class="py-32 px-6 md:px-20 bg-white text-dark">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-20 items-center">
+            <div class="lg:w-1/2">
+                <span class="section-header text-dark opacity-50">Marco Regulatorio 2024</span>
+                <h2 class="text-5xl md:text-7xl font-display font-bold leading-tight mb-8">ORDEN EN EL <br> CAOS.</h2>
+                <p class="text-dark/60 text-lg mb-10 italic">"El Real Decreto 444/2024 no es una barrera, es el cimiento de la profesionalización."</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border border-dark/10 p-6 rounded-2xl">
+                        <h4 class="font-bold mb-2">Transparencia</h4>
+                        <p class="text-[10px] uppercase text-dark/40">Etiquetado obligatorio bajo pena de sanción grave (1.5M€).</p>
+                    </div>
+                    <div class="border border-dark/10 p-6 rounded-2xl">
+                        <h4 class="font-bold mb-2">Protección</h4>
+                        <p class="text-[10px] uppercase text-dark/40">Defensa del menor y control de algoritmos de recomendación.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative">
+                <div class="absolute -inset-4 bg-neon/10 rounded-3xl blur-2xl"></div>
+                <img src="https://images.unsplash.com/photo-1505664063603-24e48b01df5e?auto=format&fit=crop&q=80&w=800" alt="Concepto de ley minimalista" class="relative z-10 rounded-3xl grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSIÓN: CIERRE MAESTRO -->
+    <section class="min-h-screen flex items-center justify-center text-center px-6">
+        <div class="max-w-4xl">
+            <span class="section-header">Conclusión Final</span>
+            <h2 class="text-5xl md:text-8xl font-display font-bold mb-12 leading-none">
+                NADIE ES MÁS RENTABLE QUE <span class="text-neon">EL HONESTO.</span>
+            </h2>
+            <div class="divider mx-auto w-24 h-px bg-white/20 mb-12"></div>
+            <p class="text-white/40 font-mono text-xs uppercase tracking-[0.4em] mb-20">Jorge Fernández Hernández · TFG 2025 · UFV</p>
+            
+            <div class="inline-flex gap-8 items-center glass px-10 py-5 rounded-full">
+                <span class="text-[10px] font-display tracking-widest">¿PREGUNTAS?</span>
+                <div class="flex gap-4">
+                    <i class="fa-brands fa-linkedin hover:text-neon cursor-pointer"></i>
+                    <i class="fa-solid fa-envelope hover:text-neon cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Configuración de Gráficos Ultra-Modernos
+        Chart.defaults.color = 'rgba(255,255,255,0.4)';
+        Chart.defaults.font.family = 'Space Mono';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initMainChart();
+            initRadarChart();
+            initBarChart();
+        });
+
+        function initMainChart() {
+            const ctx = document.getElementById('mainChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2021', '2022', '2023', '2024'],
+                    datasets: [{
+                        label: 'Uso de Redes Sociales (%)',
+                        data: [65, 78, 88, 92],
+                        borderColor: '#00f2ff',
+                        backgroundColor: 'rgba(0, 242, 255, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { display: false },
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        }
+
+        function initRadarChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['PERICIA', 'HONESTIDAD', 'ATRACTIVO', 'SIMILITUD', 'CERCANÍA'],
+                    datasets: [{
+                        data: [85, 95, 70, 80, 90],
+                        borderColor: '#00f2ff',
+                        backgroundColor: 'rgba(0, 242, 255, 0.2)',
+                        pointBackgroundColor: '#00f2ff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { display: false },
+                            pointLabels: { font: { size: 10, weight: 'bold' } }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function initBarChart() {
+            const ctx = document.getElementById('barChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['MACRO (+1M)', 'MICRO (<100K)'],
+                    datasets: [{
+                        data: [1.5, 7.0],
+                        backgroundColor: ['rgba(255,255,255,0.1)', '#00f2ff'],
+                        borderRadius: 10,
+                        barThickness: 40
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { display: false },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function updateROI() {
+            const val = document.getElementById('roiSlider').value;
+            const factor = 5.78;
+            const res = val * factor;
+            document.getElementById('investmentVal').innerText = parseInt(val).toLocaleString('es-ES') + ' €';
+            document.getElementById('roiOutput').innerText = parseInt(res).toLocaleString('es-ES') + ' €';
+        }
+    </script>
+</body>
+</html>
